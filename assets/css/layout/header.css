@@ -1,0 +1,128 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  border-bottom: 1px solid var(--color-white);
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100px;
+
+    @media (max-width: 1200px) {
+      height: 70px;
+    }
+  }
+
+  .logo {
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 340px;
+    height: 100px;
+    padding: 20px;
+    background: var(--color-black);
+
+    @media (max-width: 1200px) {
+      width: 190px;
+      height: 70px;
+    }
+
+    img {
+      display: block;
+      object-fit: contain;
+    }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+  }
+}
+
+.main-menu {
+  ul {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-white);
+    font-weight: 500;
+    transition: 0.3s;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  span {
+    width: 100%;
+    height: 2px;
+    background: var(--color-white);
+    transition: 0.3s;
+  }
+}
+
+@media (max-width: 991px) {
+  .site-header {
+    .header-right {
+      position: fixed;
+      top: 70px;
+      left: -100%;
+      width: 100%;
+      height: calc(100vh - 70px);
+      background: var(--color-primary);
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 32px;
+      padding: 40px 20px;
+      transition: 0.3s;
+    }
+
+    &.active {
+      .header-right {
+        left: 0;
+      }
+    }
+  }
+
+  .main-menu {
+    width: 100%;
+
+    ul {
+      flex-direction: column;
+      gap: 24px;
+    }
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
