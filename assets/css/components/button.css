@@ -38,3 +38,7 @@
 .btn-primary {
   background-color: var(--color-primary);
 }
+
+.btn-secondary {
+  background-color: transparent;
+}

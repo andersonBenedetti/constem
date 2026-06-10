@@ -18,23 +18,29 @@
 
     <div class="container">
 
-      <a href="<?php echo home_url(); ?>" class="logo">
-        <img src="<?php echo asset('images/logo.webp'); ?>" alt="Constem">
+      <a href="<?php echo home_url(); ?>" class="logo" aria-label="<?php bloginfo('name'); ?> - Página inicial">
+        <img src="<?php echo asset('images/logo.webp'); ?>" alt="<?php bloginfo('name'); ?>" width="180" height="60"
+          loading="eager" fetchpriority="high">
       </a>
 
-      <button class="menu-toggle" aria-label="Abrir menu">
+      <button class="menu-toggle" type="button" aria-label="Abrir menu principal" aria-expanded="false"
+        aria-controls="primary-menu">
         <span></span>
         <span></span>
         <span></span>
       </button>
 
       <div class="header-right">
-        <?php get_template_part('template-parts/header/navigation'); ?>
 
-        <a href="#" class="btn btn-primary" target="_blank">
+        <nav id="primary-menu" aria-label="Menu principal">
+          <?php get_template_part('template-parts/header/navigation'); ?>
+        </nav>
+
+        <a href="#" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento">
           <span>Solicitar orçamento</span>
-          <img src="<?php echo asset('icons/mdi-light_arrow-down.svg'); ?>" alt="Seta">
+          <img src="<?php echo asset('icons/mdi-light_arrow-down.svg'); ?>" alt="" aria-hidden="true">
         </a>
+
       </div>
 
     </div>

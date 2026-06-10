@@ -2,13 +2,17 @@ body {
   font-family: var(--font-primary);
   color: var(--color-text);
   padding-top: 90px;
-  background: red;
+  background: var(--color-white);
 }
 
 @media (max-width: 991px) {
   body {
     padding-top: 80px;
   }
+}
+
+main {
+  min-height: 80vh;
 }
 
 .container {
