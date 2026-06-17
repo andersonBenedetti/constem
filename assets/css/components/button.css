@@ -3,9 +3,10 @@
   align-items: center;
   justify-content: center;
 
+  width: max-content;
   min-height: 40px;
 
-  border: 1px solid var(--color-white);
+  border: 1px solid var(--color-primary);
   border-radius: 0;
 
   font-family: var(--font-primary);
@@ -41,4 +42,10 @@
 
 .btn-secondary {
   background-color: transparent;
+  border-color: var(--color-white);
+}
+
+.btn-tertiary {
+  background-color: var(--color-text);
+  border-color: var(--color-white);
 }

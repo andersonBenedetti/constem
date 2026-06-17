@@ -1,0 +1,49 @@
+.hero,
+.hero .swiper,
+.hero .swiper-wrapper,
+.hero .swiper-slide {
+  height: 100vh;
+}
+
+.hero .swiper-slide {
+  position: relative;
+}
+
+.hero__slide {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__slide::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hero .swiper-pagination {
+  position: absolute;
+  bottom: 40px !important;
+}
+
+.hero .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+
+  background: var(--color-primary);
+  opacity: 0.5;
+}
+
+.hero .swiper-pagination-bullet-active {
+  opacity: 1;
+}

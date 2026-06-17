@@ -4,8 +4,12 @@
   --color-primary: #fb651a;
   --color-secondary: #e5a73b;
   --color-white: #fff;
+  --color-off-white: #f6f6f6;
   --color-black: #000000;
   --color-text: #1a1a1a;
+  --color-border: #d3d3d3;
+  --color-border-gray: #3f3f3f;
+  --color-text-gray: #696969;
 
   --container: 1280px;
   --radius: 8px;

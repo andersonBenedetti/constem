@@ -1,0 +1,9 @@
+.list-equipments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+  }
+}

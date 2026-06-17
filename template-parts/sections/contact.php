@@ -1,0 +1,22 @@
+<section class="section-contact" aria-labelledby="contact-title">
+
+  <div class="container">
+
+    <h2 id="contact-title" class="title">Precisa de um equipamento agora?</h2>
+
+    <div class="img">
+      <img src="<?php echo asset('images/maquina-contato.webp'); ?>" alt="Máquina" aria-hidden="true">
+    </div>
+
+    <div>
+      <p>Fale com nossa equipe e receba uma proposta em até 24 horas</p>
+
+      <a href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="Entrar em contato">
+        <span>Entrar em contato</span>
+        <img src="<?php echo asset('icons/arcticons_whatsapp.svg'); ?>" alt="" aria-hidden="true">
+      </a>
+    </div>
+
+  </div>
+
+</section>

@@ -4,7 +4,20 @@
   left: 0;
   width: 100%;
   z-index: 999;
-  border-bottom: 1px solid var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+
+  &.scrolled {
+    background-color: var(--color-black);
+
+    .container {
+      height: 50px;
+    }
+
+    .logo {
+      height: 40px;
+      padding: 0;
+    }
+  }
 
   .container {
     display: flex;
@@ -109,6 +122,13 @@
     &.active {
       .header-right {
         left: 0;
+      }
+    }
+
+    &.scrolled {
+      .header-right {
+        top: 50px;
+        height: calc(100vh -50px);
       }
     }
 

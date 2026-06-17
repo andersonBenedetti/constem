@@ -1,14 +1,11 @@
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-primary);
   color: var(--color-text);
-  padding-top: 90px;
   background: var(--color-white);
-}
-
-@media (max-width: 991px) {
-  body {
-    padding-top: 80px;
-  }
 }
 
 main {
@@ -18,4 +15,24 @@ main {
 .container {
   width: min(100% - 40px, var(--container));
   margin-inline: auto;
+}
+
+.subtitle {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.title {
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+
+  @media (max-width: 991px) {
+    font-size: 32px;
+  }
 }

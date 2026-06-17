@@ -1,0 +1,133 @@
+.section-grid {
+  padding-top: 100px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  .grid-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    p {
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 29px;
+      letter-spacing: -1px;
+      color: var(--color-text-gray);
+
+      max-width: 477px;
+    }
+  }
+
+  .grid-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    .img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .grid-columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 16px;
+
+    div {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+
+      padding: 40px 30px;
+      overflow: hidden;
+    }
+
+    .number {
+      font-weight: 700;
+      font-size: 68px;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    p {
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 29px;
+      text-transform: uppercase;
+    }
+
+    div:nth-child(1) {
+      background-color: var(--color-text);
+      color: var(--color-white);
+    }
+
+    div:nth-child(2) {
+      padding: 0;
+    }
+
+    div:nth-child(3) {
+      background-color: var(--color-off-white);
+    }
+
+    div:nth-child(4) {
+      background-color: var(--color-primary);
+      justify-content: space-between;
+
+      p {
+        color: var(--color-white);
+      }
+
+      .btn {
+        border-color: var(--color-white);
+      }
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .section-grid {
+    padding-top: 50px;
+
+    .grid-top {
+      flex-wrap: wrap;
+    }
+
+    .grid-list {
+      grid-template-columns: 1fr;
+    }
+
+    .grid-columns {
+      div {
+        padding: 10px;
+      }
+
+      .number {
+        font-size: 34px;
+      }
+
+      p {
+        font-size: 16px;
+        line-height: 1.25;
+      }
+
+      div:nth-child(4) {
+        .btn {
+          font-size: 14px;
+
+          span {
+            padding: 0 8px;
+          }
+        }
+      }
+    }
+  }
+}
