@@ -1,4 +1,4 @@
-<section class="section-differences container" aria-labelledby="diferenciais-title">
+<section class="section-differences container reveal-right" aria-labelledby="diferenciais-title">
 
   <p class="subtitle">diferenciais</p>
 

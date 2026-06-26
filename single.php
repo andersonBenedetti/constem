@@ -7,90 +7,97 @@
     <?php while (have_posts()):
       the_post(); ?>
 
-      <section class="equipment-hero">
+      <?php
+      $gallery = get_post_meta(get_the_ID(), 'gallery', true);
+      ?>
+
+      <section class="equipment-hero reveal-right" aria-labelledby="equipment-title">
 
         <div class="container">
 
           <div class="equipment-grid">
 
-            <?php
+            <?php if (!empty($gallery)): ?>
 
-            $gallery = get_post_meta(
-              get_the_ID(),
-              'gallery',
-              true
-            );
+              <div class="equipment-gallery">
 
-            if (!$gallery) {
-              return;
-            }
+                <div class="swiper equipment-gallery-main">
 
-            ?>
+                  <div class="swiper-wrapper">
 
-            <div class="equipment-gallery">
+                    <?php foreach ($gallery as $attachment_id => $url): ?>
 
-              <div class="swiper equipment-gallery-main">
+                      <div class="swiper-slide">
 
-                <div class="swiper-wrapper">
+                        <?php
+                        echo wp_get_attachment_image(
+                          $attachment_id,
+                          'large',
+                          false,
+                          [
+                            'loading' => 'eager',
+                            'decoding' => 'async'
+                          ]
+                        );
+                        ?>
 
-                  <?php foreach ($gallery as $attachment_id => $url): ?>
+                      </div>
 
-                    <div class="swiper-slide">
+                    <?php endforeach; ?>
 
-                      <?php
-                      echo wp_get_attachment_image(
-                        $attachment_id,
-                        'large'
-                      );
-                      ?>
+                  </div>
 
-                    </div>
-
-                  <?php endforeach; ?>
+                  <div class="swiper-button-next"></div>
+                  <div class="swiper-button-prev"></div>
 
                 </div>
 
-                <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div>
+                <div class="swiper equipment-gallery-thumbs">
 
-              </div>
+                  <div class="swiper-wrapper">
 
-              <div class="swiper equipment-gallery-thumbs">
+                    <?php foreach ($gallery as $attachment_id => $url): ?>
 
-                <div class="swiper-wrapper">
+                      <div class="swiper-slide">
 
-                  <?php foreach ($gallery as $attachment_id => $url): ?>
+                        <?php
+                        echo wp_get_attachment_image(
+                          $attachment_id,
+                          'thumbnail',
+                          false,
+                          [
+                            'loading' => 'lazy',
+                            'decoding' => 'async'
+                          ]
+                        );
+                        ?>
 
-                    <div class="swiper-slide">
+                      </div>
 
-                      <?php
-                      echo wp_get_attachment_image(
-                        $attachment_id,
-                        'thumbnail'
-                      );
-                      ?>
+                    <?php endforeach; ?>
 
-                    </div>
-
-                  <?php endforeach; ?>
+                  </div>
 
                 </div>
 
               </div>
 
-            </div>
+            <?php endif; ?>
 
             <div class="equipment-content">
 
-              <h1><?php the_title(); ?></h1>
+              <h1 id="equipment-title"><?php the_title(); ?></h1>
 
               <div class="equipment-infos">
                 <?php the_content(); ?>
               </div>
 
-              <a href="#orcamento" class="btn btn-primary" rel="noopener noreferrer" aria-label="Solicitar orçamento">
+              <a href="#orcamento" class="btn btn-primary" aria-label="Solicitar orçamento deste equipamento">
+
                 <span>Solicitar orçamento</span>
-                <img src="<?php echo asset('icons/mdi-light_arrow-down.svg'); ?>" alt="" aria-hidden="true">
+
+                <img src="<?php echo esc_url(asset('icons/mdi-light_arrow-down.svg')); ?>" alt="" aria-hidden="true">
+
               </a>
 
             </div>

@@ -61,6 +61,14 @@ function constem_enqueue_assets()
   );
 
   wp_enqueue_script(
+    'constem-animation',
+    get_template_directory_uri() . '/assets/js/animation.js',
+    ['swiper'],
+    filemtime(get_template_directory() . '/assets/js/animation.js'),
+    true
+  );
+
+  wp_enqueue_script(
     'constem-carousel-hero',
     get_template_directory_uri() . '/assets/js/carousel-hero.js',
     ['swiper'],

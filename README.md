@@ -1,238 +1,175 @@
-# Constem
+Constem
 
 Tema WordPress institucional desenvolvido sob medida para a Constem.
 
-## Estrutura
-
-```txt
-constem/
-│
-├── assets/
-│   ├── css/
-│   │   ├── base/
-│   │   ├── layout/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── main.css
-│   │
-│   ├── js/
-│   │   ├── main.js
-│   │   ├── menu.js
-│   │   └── ...
-│   │
-│   ├── images/
-│   └── fonts/
-│
-├── inc/
-│   ├── enqueue.php
-│   ├── theme-support.php
-│   ├── menus.php
-│   ├── helpers.php
-│   ├── acf-options.php
-│   ├── image-sizes.php
-│   └── ...
-│
-├── page-templates/
-│
-├── template-parts/
-│   ├── header/
-│   ├── footer/
-│   ├── sections/
-│   └── components/
-│
-├── front-page.php
-├── header.php
-├── footer.php
-├── functions.php
-├── style.css
-└── README.md
-```
+Tema focado em performance, SEO técnico, estrutura modular e escalabilidade de componentes.
 
 ---
 
-## Requisitos
+ESTRUTURA
+
+constem/
+|
+|-- assets/
+| |-- css/
+| | |-- base/
+| | |-- layout/
+| | |-- components/
+| | |-- pages/
+| | |-- main.css
+|
+| |-- js/
+| | |-- main.js
+| | |-- menu.js
+| | |-- ...
+|
+| |-- images/
+| |-- fonts/
+|
+|-- inc/
+| |-- enqueue.php
+| |-- theme-support.php
+| |-- menus.php
+| |-- helpers.php
+| |-- acf-options.php
+| |-- image-sizes.php
+| |-- seo.php
+|
+|-- template-parts/
+| |-- header/
+| |-- footer/
+| |-- sections/
+| |-- components/
+|
+|-- front-page.php
+|-- single.php
+|-- page.php
+|-- header.php
+|-- footer.php
+|-- functions.php
+|-- style.css
+|-- README.txt
+
+---
+
+REQUISITOS
 
 - PHP 8.1+
 - WordPress 6.0+
 - ACF Pro (opcional)
+- WooCommerce (opcional)
 
 ---
 
-## Instalação
+INSTALAÇÃO
 
-1. Copiar a pasta do tema para:
+1. Copiar tema para:
+   wp-content/themes/constem
 
-```txt
-wp-content/themes/constem
-```
+2. Ativar em:
+   Painel → Aparência → Temas
 
-2. Ativar o tema em:
-
-```txt
-Painel → Aparência → Temas
-```
-
-3. Configurar a página inicial em:
-
-```txt
-Configurações → Leitura
-```
+3. Definir página inicial em:
+   Configurações → Leitura
 
 ---
 
-## Organização CSS
+ORGANIZAÇÃO CSS
 
-O arquivo principal é:
-
-```txt
+Arquivo principal:
 assets/css/main.css
-```
 
-Os estilos são divididos em:
-
-```txt
+Estrutura:
 base/
 layout/
 components/
 pages/
-```
-
-### Exemplo
-
-```css
-@import url("./base/variables.css");
-@import url("./base/reset.css");
-
-@import url("./layout/header.css");
-@import url("./layout/footer.css");
-
-@import url("./components/button.css");
-
-@import url("./pages/home.css");
-```
-
----
-
-## Organização JavaScript
-
-Os scripts ficam em:
-
-```txt
-assets/js/
-```
 
 Exemplo:
 
-```txt
+@import url("./base/variables.css");
+@import url("./base/reset.css");
+@import url("./layout/header.css");
+@import url("./layout/footer.css");
+@import url("./components/button.css");
+@import url("./pages/home.css");
+
+---
+
+ORGANIZAÇÃO JS
+
+assets/js/
+
+Arquivos:
 main.js
 menu.js
 slider.js
 contact-form.js
-```
 
-Todos os scripts são carregados através de:
-
-```php
+Carregamento via:
 inc/enqueue.php
-```
 
 ---
 
-## Helpers Disponíveis
+HELPERS
 
-### Asset
+asset('images/logo.webp')
+-> retorna /assets/images/logo.webp
 
-```php
-asset('images/logo.webp');
-```
-
-Retorna:
-
-```txt
-/assets/images/logo.webp
-```
-
-### Option
-
-```php
-option('telefone');
-```
-
-Retorna um campo global do ACF Options.
+option('telefone')
+-> retorna campo global do ACF Options
 
 ---
 
-## Componentes
+COMPONENTIZAÇÃO
 
-Os componentes reutilizáveis ficam em:
-
-```txt
 template-parts/components/
-```
 
-Exemplos:
+- button.php
+- card-equipment.php
+- card-post.php
 
-```txt
-button.php
-card-service.php
-card-post.php
-```
-
----
-
-## Seções
-
-As seções da Home ficam em:
-
-```txt
 template-parts/sections/
-```
 
-Exemplos:
-
-```txt
-hero.php
-about.php
-services.php
-projects.php
-contact.php
-```
-
-Chamadas através do:
-
-```php
-get_template_part('template-parts/sections/hero');
-```
+- hero.php
+- equipments.php
+- grid-equipments.php
+- differences.php
+- contact.php
 
 ---
 
-## Convenções
+CONVENÇÕES
 
-### Classes CSS
+CSS (BEM):
 
-```css
-.hero {
-}
-.hero__content {
-}
-.hero__title {
-}
-.hero__button {
-}
-```
+.hero {}
+.hero**content {}
+.hero**title {}
+.hero\_\_button {}
 
-### Variáveis
+---
 
-```css
+VARIÁVEIS CSS
+
 :root {
-  --font-primary: "Space Grotesk", sans-serif;
-  --color-primary: #0d4b3a;
-  --container: 1280px;
+--font-primary: "Space Grotesk", sans-serif;
+--color-primary: #0d4b3a;
+--container: 1280px;
 }
-```
 
 ---
 
-## Desenvolvido por
+PADRÕES DO TEMA
+
+- Estrutura modular com template-parts
+- Separação de UI e lógica
+- Foco em performance
+- SEO técnico aplicado
+- Preparado para expansão com CPTs e schemas
+
+---
+
+DESENVOLVIDO POR
 
 Constem © 2026

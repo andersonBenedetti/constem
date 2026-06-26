@@ -1,4 +1,4 @@
-<section id="orcamento" class="equipment-form" aria-labelledby="orcamento-title">
+<section id="orcamento" class="equipment-form reveal-left" aria-labelledby="orcamento-title">
 
   <div class="container">
 

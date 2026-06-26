@@ -106,6 +106,8 @@
     }
 
     .grid-columns {
+      gap: 5px;
+
       div {
         padding: 10px;
       }
@@ -121,10 +123,10 @@
 
       div:nth-child(4) {
         .btn {
-          font-size: 14px;
+          font-size: 10px;
 
           span {
-            padding: 0 8px;
+            padding: 0 5px;
           }
         }
       }

@@ -2,25 +2,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".menu-toggle");
 
+  if (!header) return;
+
+  header.classList.remove("active");
+
   if (toggle) {
     toggle.addEventListener("click", () => {
       header.classList.toggle("active");
     });
   }
 
-  if (header) {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        header.classList.add("scrolled");
-      } else {
-        header.classList.remove("scrolled");
-      }
-    };
+  const handleScroll = () => {
+    header.classList.toggle("scrolled", window.scrollY > 50);
+  };
 
-    // Verifica ao carregar a página
-    handleScroll();
+  handleScroll();
 
-    // Verifica durante o scroll
-    window.addEventListener("scroll", handleScroll);
-  }
+  window.addEventListener("scroll", handleScroll);
 });

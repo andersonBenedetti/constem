@@ -1,4 +1,4 @@
-<footer class="site-footer">
+<footer class="site-footer reveal">
 
   <div class="container">
 
@@ -9,11 +9,12 @@
   <div class="footer-bottom">
     <div class="container">
 
-      <p>Constem. Todos os direitos reservados.</p>
+      <p>&copy; <?php echo esc_html(date('Y')); ?> Constem. Todos os direitos reservados.</p>
 
       <p>
         Desenvolvido por
-        <a href="https://blumewebstudio.com.br" target="_blank" rel="noopener noreferrer">
+        <a href="https://blumewebstudio.com.br" target="_blank" rel="noopener noreferrer"
+          aria-label="Desenvolvido por Blume Web Studio (abre em uma nova aba)">
           Blume Web Studio
         </a>
       </p>

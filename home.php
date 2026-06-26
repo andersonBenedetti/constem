@@ -2,7 +2,7 @@
 
 <main class="archive-equipment">
 
-  <section class="archive-hero container">
+  <section class="archive-hero container reveal-left">
 
     <p class="subtitle">nossas máquinas</p>
 
@@ -12,7 +12,7 @@
 
   </section>
 
-  <section class="equipment-listing container">
+  <section class="equipment-listing container reveal-right">
 
     <div class="equipment-grid">
 
