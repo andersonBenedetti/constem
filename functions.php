@@ -45,3 +45,29 @@ function constem_change_post_object_labels()
 }
 
 add_action('init', 'constem_change_post_object_labels');
+
+add_action('pre_get_posts', 'constem_filter_equipments');
+
+function constem_filter_equipments($query)
+{
+  if (
+    is_admin() ||
+    !$query->is_main_query() ||
+    !is_home()
+  ) {
+    return;
+  }
+
+  if (isset($_GET['cat']) && $_GET['cat'] !== '') {
+    $query->set('cat', (int) $_GET['cat']);
+  }
+
+  if (!empty($_GET['s'])) {
+    $query->set(
+      's',
+      sanitize_text_field($_GET['s'])
+    );
+  }
+
+  $query->set('posts_per_page', 9);
+}

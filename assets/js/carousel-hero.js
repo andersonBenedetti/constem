@@ -7,7 +7,7 @@ const heroSwiper = new Swiper(".hero-swiper", {
     disableOnInteraction: false,
   },
 
-  effect: "fade",
+  effect: "cube",
 
   fadeEffect: {
     crossFade: true,

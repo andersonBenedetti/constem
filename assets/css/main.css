@@ -11,6 +11,7 @@
 @import url("./components/gallery.css");
 @import url("./components/pagination.css");
 @import url("./components/animation.css");
+@import url("./components/filters.css");
 
 @import url("./loops/equipments.css");
 @import url("./loops/differences.css");
