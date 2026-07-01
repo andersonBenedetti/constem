@@ -56,8 +56,6 @@ REQUISITOS
 
 - PHP 8.1+
 - WordPress 6.0+
-- ACF Pro (opcional)
-- WooCommerce (opcional)
 
 ---
 
@@ -105,6 +103,10 @@ main.js
 menu.js
 slider.js
 contact-form.js
+animation.js
+carousel-differences.js
+carousel-hero.js
+gallery.js
 
 Carregamento via:
 inc/enqueue.php
@@ -154,7 +156,17 @@ VARIÁVEIS CSS
 
 :root {
 --font-primary: "Space Grotesk", sans-serif;
---color-primary: #0d4b3a;
+--color-primary: #fb651a;
+--color-secondary: #e5a73b;
+--color-white: #fff;
+--color-off-white: #f6f6f6;
+--color-black: #000000;
+--color-text: #1a1a1a;
+--color-border: #d3d3d3;
+--color-border-gray: #3f3f3f;
+--color-text-gray: #696969;
+--container: 1280px;
+--radius: 8px;
 --container: 1280px;
 }
 
